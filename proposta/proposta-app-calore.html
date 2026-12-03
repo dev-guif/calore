@@ -1,0 +1,351 @@
+<title>Proposta App Calore</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Sora:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: documento de proposta em coluna única (máx. 920px), seções com rótulo lateral; tabelas e diagrama rolam sozinhos no celular */
+:root{
+  --bg:#FBF8F3; --surface:#F3EDE2; --ink:#2A2522; --ink-soft:#5E5750;
+  --terra:#63362F; --terra-deep:#402421; --sand:#C7BE9C; --olive:#404334;
+  --line:rgba(42,37,34,.14); --accent-bg:#EFE3D6; --ok:#3F6B4A;
+  --display:"Marcellus",Georgia,"Times New Roman",serif;
+  --body:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1E1B19; --surface:#272320; --ink:#F1EBE2; --ink-soft:#BDB3A7;
+  --terra:#D9A497; --terra-deep:#E9C3B8; --sand:#C7BE9C; --olive:#B9BD9F;
+  --line:rgba(241,235,226,.14); --accent-bg:#33282400; --ok:#9CC7A6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1E1B19; --surface:#272320; --ink:#F1EBE2; --ink-soft:#BDB3A7;
+  --terra:#D9A497; --terra-deep:#E9C3B8; --sand:#C7BE9C; --olive:#B9BD9F;
+  --line:rgba(241,235,226,.14); --accent-bg:#332824; --ok:#9CC7A6; color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-bg:#332824}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;font-weight:300}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:56px 80px;display:flex;flex-direction:column;gap:64px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;color:var(--terra-deep)}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1}
+h2{font-size:1.9rem;line-height:1.2}
+h3{font-size:1.25rem}
+p{margin:0;max-width:65ch}
+strong{font-weight:600}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);font-weight:500}
+header{display:flex;flex-direction:column;gap:18px;border-bottom:1px solid var(--line);padding-bottom:40px}
+.lede{font-size:1.15rem;color:var(--ink-soft)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.summary div{background:var(--bg);padding:18px 20px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.summary b{font-family:var(--display);font-size:1.6rem;font-weight:400;color:var(--terra);font-variant-numeric:tabular-nums}
+.summary span{font-size:.85rem;color:var(--ink-soft)}
+section{display:flex;flex-direction:column;gap:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.who{padding:20px;border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px;min-width:0}
+.who h3{color:var(--terra)}
+.who p{font-size:.95rem;color:var(--ink-soft)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--olive)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:600;border-bottom:none;border-top:2px solid var(--terra)}
+.diagram{background:var(--surface);border-radius:14px;padding:20px}
+.diagram svg{display:block;min-width:680px;width:100%;height:auto}
+.diagram text{font-family:var(--body)}
+.note{font-size:.9rem;color:var(--ink-soft)}
+.tag{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);white-space:nowrap}
+.phases{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--sand);margin-left:6px}
+.phase{position:relative;padding:0 0 28px 26px;display:flex;flex-direction:column;gap:8px}
+.phase::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--terra)}
+.phase.main::before{background:var(--terra)}
+.phase .when{font-size:.85rem;color:var(--olive);font-weight:500;font-variant-numeric:tabular-nums}
+.phase ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:.95rem;max-width:70ch}
+.phase li{margin:2px 0}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.offer{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.offer.alt{background:var(--surface);border-color:transparent}
+.price{font-family:var(--display);font-size:2.2rem;color:var(--terra);line-height:1;font-variant-numeric:tabular-nums}
+.price small{font-family:var(--body);font-size:.9rem;color:var(--ink-soft)}
+.offer ul{margin:0;padding-left:18px;font-size:.93rem;color:var(--ink-soft)}
+.offer li{margin:4px 0}
+.compare{display:flex;gap:12px;flex-wrap:wrap}
+.bar{flex:1 1 260px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.track{height:14px;background:var(--surface);border-radius:999px;overflow:hidden}
+.fill{height:100%;background:var(--terra);border-radius:999px}
+.fill.b{background:var(--olive)}
+.bar .row{display:flex;justify-content:space-between;font-size:.9rem;font-variant-numeric:tabular-nums}
+.list2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 28px;margin:0;padding-left:18px;font-size:.95rem;color:var(--ink-soft)}
+ol.list2{padding-left:22px}
+footer{border-top:1px solid var(--line);padding-top:24px;font-size:.82rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:6px}
+footer a{color:var(--terra)}
+@media (max-width:560px){.wrap{gap:48px;padding-block:32px 56px}th,td{padding:8px}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Núcleo Calore · proposta de desenvolvimento · dezembro de 2026</span>
+  <h1>App do paciente Calore: arquitetura, roadmap e investimento</h1>
+  <p class="lede">Como sair dos protótipos para um app nas lojas: o que entra primeiro, quanto tempo leva, quanto custa construir e quanto custa manter no ar todo mês.</p>
+  <div class="summary">
+    <div><b>16 semanas</b><span>para o MVP, com beta fechado</span></div>
+    <div><b>410 h</b><span>de esforço estimado no MVP</span></div>
+    <div><b>R$ 49.200</b><span>MVP em projeto fechado</span></div>
+    <div><b>~R$ 290/mês</b><span>de infraestrutura e lojas</span></div>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">O produto</span>
+  <h2>Um app, três públicos</h2>
+  <p>Gratuito para quem usa, pago pela clínica. Não é prontuário nem telemedicina: o Núcleo continua usando o sistema de agenda que já tem, e o app cuida da rotina entre uma consulta e outra.</p>
+  <div class="cols">
+    <div class="who"><h3>Paciente</h3><p>Rotina do dia, remédios com lembrete, atividade guiada, próxima consulta, falar com a equipe, letra grande e leitura em voz alta.</p></div>
+    <div class="who"><h3>Família</h3><p>Vê se os remédios foram tomados e como foi o dia, só o que o paciente autorizar.</p></div>
+    <div class="who"><h3>Equipe do Núcleo</h3><p>Painel web para cadastrar pacientes, remédios, atividades e consultas, e acompanhar a adesão.</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Arquitetura</span>
+  <h2>React Native + Supabase, sobre uma base já testada</h2>
+  <p>A mesma arquitetura usada no app Ampliase, já levada até a publicação: app em React Native com Expo, banco e login no Supabase, sem servidor próprio para manter. O que muda no Calore é o que um app de clínica pede: papel da família, painel da equipe, lembretes que tocam sem internet e acessibilidade em todas as telas.</p>
+  <div class="diagram scroll" role="img" aria-label="Diagrama: app do paciente e da família e painel da equipe conversam com o Supabase em São Paulo; lembretes de remédio ficam no aparelho; builds pelo Expo EAS; relatórios pelo n8n.">
+    <svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink-soft)"/></marker></defs>
+      <g fill="none" stroke="var(--ink-soft)" stroke-width="1.4" marker-end="url(#ar)">
+        <path d="M250 95 H352"/><path d="M250 265 H352"/>
+        <path d="M640 180 H700"/>
+        <path d="M150 140 V200" stroke-dasharray="4 4"/>
+      </g>
+      <rect x="20" y="40" width="230" height="110" rx="14" fill="var(--bg)" stroke="var(--terra)" stroke-width="1.5"/>
+      <text x="36" y="68" font-size="15" font-weight="600" fill="var(--terra)">App (iOS e Android)</text>
+      <text x="36" y="92" font-size="12.5" fill="var(--ink)">React Native · Expo · TypeScript</text>
+      <text x="36" y="112" font-size="12.5" fill="var(--ink-soft)">Paciente e família no mesmo app</text>
+      <text x="36" y="132" font-size="12.5" fill="var(--ink-soft)">Builds e atualizações pelo EAS</text>
+      <rect x="20" y="205" width="230" height="110" rx="14" fill="var(--bg)" stroke="var(--terra)" stroke-width="1.5"/>
+      <text x="36" y="233" font-size="15" font-weight="600" fill="var(--terra)">Painel da equipe (web)</text>
+      <text x="36" y="257" font-size="12.5" fill="var(--ink)">React · mesmo TypeScript</text>
+      <text x="36" y="277" font-size="12.5" fill="var(--ink-soft)">Pacientes, remédios, atividades</text>
+      <text x="36" y="297" font-size="12.5" fill="var(--ink-soft)">consultas, adesão</text>
+      <text x="160" y="178" font-size="11.5" fill="var(--olive)">lembretes ficam no</text>
+      <text x="160" y="192" font-size="11.5" fill="var(--olive)">aparelho (sem internet)</text>
+      <rect x="360" y="30" width="280" height="300" rx="16" fill="var(--accent-bg)" stroke="var(--olive)" stroke-width="1.5"/>
+      <text x="380" y="60" font-size="15" font-weight="600" fill="var(--olive)">Supabase · São Paulo</text>
+      <g font-size="12.5" fill="var(--ink)">
+        <text x="380" y="92">Login por código de ativação</text>
+        <text x="380" y="118">Postgres com regras por papel</text>
+        <text x="392" y="136" fill="var(--ink-soft)">paciente · família · equipe</text>
+        <text x="380" y="162">Funções: convites, push, exportar</text>
+        <text x="380" y="188">Rotinas agendadas</text>
+        <text x="392" y="206" fill="var(--ink-soft)">véspera da consulta, dose atrasada</text>
+        <text x="380" y="232">Arquivos privados (receitas, fotos)</text>
+        <text x="380" y="258">Registro de acessos (LGPD)</text>
+        <text x="380" y="284">Backup noturno próprio</text>
+      </g>
+      <rect x="708" y="130" width="135" height="100" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="722" y="158" font-size="14" font-weight="600" fill="var(--ink)">n8n</text>
+      <text x="722" y="180" font-size="12" fill="var(--ink-soft)">relatório semanal</text>
+      <text x="722" y="198" font-size="12" fill="var(--ink-soft)">de adesão por</text>
+      <text x="722" y="216" font-size="12" fill="var(--ink-soft)">e-mail</text>
+      <text x="360" y="362" font-size="12" fill="var(--ink-soft)">Sem IA e sem venda dentro do app no MVP: nada de custo por mensagem nem taxa de loja.</text>
+    </svg>
+  </div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Decisão</th><th>Por quê</th></tr></thead>
+    <tbody>
+      <tr><td>Ativação por código/QR feita na clínica</td><td>O idoso não precisa criar senha. A equipe cadastra no painel, ativa o app na recepção e a sessão fica salva.</td></tr>
+      <tr><td>Lembretes de remédio agendados no próprio celular</td><td>Tocam mesmo sem internet. O servidor só mantém a lista atualizada.</td></tr>
+      <tr><td>Ler em voz alta com a voz do aparelho</td><td>Funciona em iPhone e Android, sem custo por uso.</td></tr>
+      <tr><td>Família com permissões escolhidas pelo paciente</td><td>Cada item (remédios, humor, atividades, consultas) pode ser ligado ou desligado. A família nunca vê conversas com a equipe.</td></tr>
+      <tr><td>Dados no Brasil e registro de acessos</td><td>Dado de saúde é dado sensível na LGPD. Ficam em São Paulo, com regras por papel no banco e registro de quem acessou.</td></tr>
+      <tr><td>Banco preparado para mais de uma unidade</td><td>Se o Núcleo abrir outra unidade, o app já está pronto.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Roadmap</span>
+  <h2>Primeiro a rotina do paciente, depois a comunidade</h2>
+  <p class="note">Calendário de exemplo com contrato assinado até 18/12/2026, já descontando o recesso de fim de ano.</p>
+  <div class="phases">
+    <div class="phase">
+      <span class="when">Fase 0 · 04/01 a 15/01/2027 · 2 semanas</span>
+      <h3>Preparação</h3>
+      <ul><li>Contrato, D-U-N-S e contas Apple e Google no CNPJ do Núcleo</li><li>Teste dos protótipos com 5 pacientes reais e ajustes</li><li>Ambiente do Supabase em São Paulo</li></ul>
+    </div>
+    <div class="phase main">
+      <span class="when">Fase 1 · 18/01 a 07/05/2027 · 16 semanas · MVP</span>
+      <h3>Rotina do paciente, família e painel</h3>
+      <ul>
+        <li>Ativação por código/QR, início com "como a senhora está hoje?"</li>
+        <li>Remédios: lembrete, marcar e desmarcar, histórico, foto da caixa</li>
+        <li>Atividade do dia com texto, vídeo ou áudio</li>
+        <li>Próxima consulta: o que levar, confirmar presença, como chegar</li>
+        <li>Falar com o Núcleo (ligar ou WhatsApp) e contato da família</li>
+        <li>Letra e leitura: 3 tamanhos, alto contraste, ler em voz alta</li>
+        <li>Visão da família: convite, permissões, remédios e humor do dia</li>
+        <li>Painel web da equipe e LGPD (consentimento, exportar, excluir conta)</li>
+        <li>Beta fechado com 15 a 20 pacientes nas últimas 3 semanas</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <span class="when">Lojas · 10/05 a 21/05/2027</span>
+      <h3>Publicação e lançamento</h3>
+      <ul><li>Revisão da Apple e do Google, lançamento por volta de meados de maio</li></ul>
+    </div>
+    <div class="phase">
+      <span class="when">Fase 2 · junho a agosto de 2027 · 220 h</span>
+      <h3>Comunidade e equipe</h3>
+      <ul><li>Comunidade com moderação da equipe, eventos e turmas</li><li>Mensagens com a equipe dentro do app</li><li>Aviso para a família quando um remédio não é marcado</li><li>Receitas e documentos, biblioteca de vídeos, indicadores para a clínica</li></ul>
+    </div>
+    <div class="phase">
+      <span class="when">Fase 3 · segundo semestre de 2027 em diante</span>
+      <h3>Integrações</h3>
+      <ul><li>Integração com o sistema de agenda e prontuário do Núcleo</li><li>Teleconsulta por vídeo</li><li>Assistente por voz com IA, relógios e pulseiras</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Esforço</span>
+  <h2>410 horas no MVP</h2>
+  <p>O design system e os 8 protótipos já estão prontos, e a base técnica vem de um app já construído. Isso reduz o esforço. O painel da equipe e a acessibilidade são o que mais pesa.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Módulo</th><th class="n">Horas</th></tr></thead>
+    <tbody>
+      <tr><td>Validação dos protótipos com pacientes e ajustes</td><td class="n">16</td></tr>
+      <tr><td>Configuração (app, builds, banco, ambientes, monitoramento)</td><td class="n">12</td></tr>
+      <tr><td>Acesso: código/QR, sessão, papéis, exclusão de conta</td><td class="n">24</td></tr>
+      <tr><td>Acessibilidade em todas as telas (letra, contraste, leitor de tela, voz)</td><td class="n">20</td></tr>
+      <tr><td>Início e humor do dia</td><td class="n">12</td></tr>
+      <tr><td>Remédios: lembretes, marcação, histórico</td><td class="n">40</td></tr>
+      <tr><td>Atividade do dia</td><td class="n">16</td></tr>
+      <tr><td>Consultas</td><td class="n">16</td></tr>
+      <tr><td>Falar com o Núcleo</td><td class="n">6</td></tr>
+      <tr><td>Visão da família: convite, permissões, painel</td><td class="n">28</td></tr>
+      <tr><td>Painel web da equipe</td><td class="n">56</td></tr>
+      <tr><td>Backend: banco, regras de acesso, funções, notificações, rotinas</td><td class="n">32</td></tr>
+      <tr><td>Privacidade e LGPD no app</td><td class="n">12</td></tr>
+      <tr><td>Testes em aparelhos reais (inclusive Android de entrada) e beta</td><td class="n">32</td></tr>
+      <tr><td>Publicação nas lojas</td><td class="n">16</td></tr>
+      <tr><td>Gestão e reuniões</td><td class="n">20</td></tr>
+      <tr><td>Reserva para imprevistos (15%)</td><td class="n">54</td></tr>
+      <tr class="total"><td>Total (arredondado)</td><td class="n">410</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Fase 2: comunidade 48 h · mensagens com a equipe 40 h · aviso de dose para a família 16 h · receitas e documentos 20 h · biblioteca de vídeos 20 h · indicadores 20 h · testes e gestão 30 h · reserva 26 h. Total de 220 h.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Investimento</span>
+  <h2>Duas formas de contratar</h2>
+  <div class="offers">
+    <div class="offer">
+      <span class="tag">A · Projeto fechado</span>
+      <div class="price">R$ 49.200 <small>MVP</small></div>
+      <ul>
+        <li>410 h a R$ 120/h</li>
+        <li>30% na assinatura (R$ 14.760) e 3 parcelas de R$ 11.480 nos marcos: fundação, núcleo do paciente e lançamento</li>
+        <li>Fase 2 orçada à parte: R$ 26.400</li>
+        <li>Manutenção opcional: R$ 1.800/mês (até 12 h)</li>
+        <li>Infraestrutura paga direto pela clínica</li>
+        <li>Garantia de 60 dias; código e dados 100% do Núcleo após a quitação</li>
+      </ul>
+    </div>
+    <div class="offer alt">
+      <span class="tag">B · App como serviço · 24 meses</span>
+      <div class="price">R$ 3.900 <small>/mês + R$ 15.000 de entrada</small></div>
+      <ul>
+        <li>Inclui MVP e fase 2 (a partir do 7º mês)</li>
+        <li>Inclui infraestrutura, publicação, manutenção e suporte (até 10 h/mês)</li>
+        <li>Contas das lojas no CNPJ do Núcleo</li>
+        <li>Saída antecipada: 50% das mensalidades restantes</li>
+        <li>Código transferido ao Núcleo ao fim dos 24 meses</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Desembolso total em 24 meses</h3>
+  <p class="note">MVP, fase 2, manutenção a partir do lançamento e infraestrutura nas duas opções.</p>
+  <div class="compare">
+    <div class="bar"><div class="row"><span>A · Projeto fechado</span><b>≈ R$ 118.600</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <div class="bar"><div class="row"><span>B · App como serviço</span><b>≈ R$ 108.600</b></div><div class="track"><div class="fill b" style="width:91.6%"></div></div></div>
+  </div>
+  <p class="note">Com A, o Núcleo paga mais no começo e é dono do código logo. Com B, o valor fica diluído e previsível, com tudo incluído.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Custos mensais</span>
+  <h2>Cerca de R$ 290 por mês para manter no ar</h2>
+  <p>Pagos pela clínica, em contas no nome dela. Como o app é gratuito para o paciente, não há taxa das lojas. O valor não muda com o número de pacientes até alguns milhares.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Item</th><th class="n">US$</th><th class="n">R$/mês</th></tr></thead>
+    <tbody>
+      <tr><td>Supabase Pro: banco, login, arquivos, funções (até 100 mil usuários ativos)</td><td class="n">25/mês</td><td class="n">138</td></tr>
+      <tr><td>Expo EAS Starter: builds e atualizações do app</td><td class="n">19/mês</td><td class="n">105</td></tr>
+      <tr><td>Apple Developer (anual, rateado)</td><td class="n">99/ano</td><td class="n">45</td></tr>
+      <tr><td>Google Play (pagamento único)</td><td class="n">25</td><td class="n">—</td></tr>
+      <tr><td>Painel web, notificações, voz, e-mails, monitoramento e backup (cotas gratuitas)</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr class="total"><td>Total</td><td class="n">~52</td><td class="n">~R$ 290</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Câmbio de R$ 5,50 por dólar. Opcional: avisos pelo WhatsApp Business, cobrados por conversa, a cotar.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Premissas</span>
+  <h2>O que esta proposta considera</h2>
+  <ul class="list2">
+    <li>A equipe cadastra pacientes, remédios e atividades no painel; sem integração com outros sistemas no MVP.</li>
+    <li>Textos, vídeos e áudios das atividades são produzidos pelo Núcleo.</li>
+    <li>Termos de uso e política de privacidade redigidos pelo advogado do Núcleo.</li>
+    <li>Contas da Apple e do Google no CNPJ do Núcleo (a Apple exige empresa para apps de saúde).</li>
+    <li>iPhone com iOS 16 ou mais novo e Android 9 ou mais novo, em português, no celular.</li>
+    <li>Fotos reais só com autorização de imagem dos pacientes.</li>
+    <li>Fonte da marca (Artiflex Hand) no app só se a licença permitir.</li>
+    <li>Valores válidos por 30 dias, com dólar a R$ 5,50.</li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">Riscos</span>
+  <h2>O que pode atrasar e como evitamos</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Risco</th><th>Como tratamos</th></tr></thead>
+    <tbody>
+      <tr><td>Pacientes com dificuldade para começar a usar</td><td>Ativação presencial na clínica, teste com pacientes antes de construir, uma ação por tela.</td></tr>
+      <tr><td>Lembrete que não toca em celulares com economia de bateria</td><td>Alarme exato no aparelho, ajuda por marca de celular e testes em aparelhos baratos.</td></tr>
+      <tr><td>Dados de saúde (LGPD)</td><td>Consentimento explícito, dados no Brasil, regras por papel, registro de acessos, exportar e excluir.</td></tr>
+      <tr><td>Privacidade dentro da família</td><td>O paciente escolhe o que compartilha e pode mudar quando quiser.</td></tr>
+      <tr><td>Revisão das lojas para apps de saúde</td><td>Conta de empresa e declaração de app de saúde no Google Play.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Próximos passos</span>
+  <h2>Perguntas para fechar o escopo</h2>
+  <ol class="list2">
+    <li>Quantos pacientes no primeiro ano?</li>
+    <li>Quem da equipe vai usar o painel?</li>
+    <li>Que sistema de agenda e prontuário vocês usam hoje?</li>
+    <li>Quem produz as atividades?</li>
+    <li>O que a família vê por padrão?</li>
+    <li>Quem age quando um remédio não é tomado?</li>
+    <li>Preferem WhatsApp ou telefone para falar com a equipe?</li>
+    <li>Quem vai moderar a comunidade?</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Preços de infraestrutura conferidos em dezembro de 2026: <a href="https://supabase.com/pricing">Supabase</a> · <a href="https://expo.dev/pricing">Expo EAS</a> · câmbio de <a href="https://economicnewsbrasil.com.br/2026/12/01/cotacao-dolar-em-dezembro-juros-ajuste-fiscal/">01/12/2026</a>.</span>
+  <span>Identidade visual do Núcleo Calore por Arthur Brands. Proposta de desenvolvimento, dezembro de 2026.</span>
+</footer>
+
+</div>
